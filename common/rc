@@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
 	esac
 }
 
+# this test requires that the kernel supports fanotify FID
+_require_fanotify_fid()
+{
+	$here/src/feature -F
+	case $? in
+	0)
+		;;
+	1)
+		_notrun "fanotify FID not supported"
+		;;
+	*)
+		_fail "unexpected error testing for fanotify FID support"
+		;;
+	esac
+}
+
 _require_fanotify_ioerrors()
 {
 	local x
